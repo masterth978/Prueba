@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+
+def tribunaVersion = (project.findProperty('tribunaVersionCode') ?: '1').toString().toInteger()
+
+android {
+    namespace 'com.kicomods.tribuna'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.kicomods.tribuna'
+        minSdk 24
+        targetSdk 35
+        versionCode tribunaVersion
+        versionName project.hasProperty('tribunaVersionCode') ? "1.0.${tribunaVersion}" : '1.0'
+    }
+}
