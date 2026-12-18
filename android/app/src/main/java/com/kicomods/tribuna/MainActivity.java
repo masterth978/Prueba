@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private static final String LOCAL_HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + LOCAL_HOST + "/index.html";
     private WebView webView;
+    private RequiredUpdate requiredUpdate;
     private FrameLayout root;
     private View fullscreenView;
     private WebChromeClient.CustomViewCallback fullscreenCallback;
@@ -69,6 +70,16 @@ public class MainActivity extends Activity {
             @Override public void onHideCustomView() { closeFullscreen(); }
         });
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) webView.loadUrl(HOME);
+        requiredUpdate = new RequiredUpdate(this, () -> {
+            closeFullscreen();
+            webView.evaluateJavascript("document.querySelector('#player-dialog')?.close()", null);
+            webView.setVisibility(View.INVISIBLE);
+        });
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        requiredUpdate.check();
     }
 
     private void closeFullscreen() {
@@ -94,6 +105,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        requiredUpdate.close();
         closeFullscreen();
         ((ViewGroup) webView.getParent()).removeView(webView);
         webView.destroy();

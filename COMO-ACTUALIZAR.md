@@ -10,11 +10,17 @@ Para que Android acepte las nuevas versiones sobre las APK entregadas anteriorme
 
 La clave procede de la APK de prueba existente y usa las credenciales estándar de Android para depuración. Sirve para mantener la compatibilidad con esa APK; para distribuir una aplicación de producción conviene migrar a una clave privada de publicación y planificar la reinstalación o una migración de firma compatible.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7bb575a285b1d0518d7c6901f99f0e30b331159d9338877f9fd6f055fcf59e4f -->
+
 ## Crear una nueva versión
 
-1. Edita el proyecto Android y comprímelo con `gradlew`, `settings.gradle`, `app/` y `gradle/` en la raíz del ZIP, sin una carpeta adicional por encima. Conserva el identificador `com.kicomods.tribuna` y la propiedad Gradle `tribunaVersionCode` del proyecto incluido. No incluyas cachés ni claves.
-2. Sube el archivo como `Tribuna-android.zip`, reemplazando el anterior, en la rama donde está este flujo.
-3. En **Actions**, abre la ejecución de **Crear APK de Tribuna** y descarga el artefacto **Tribuna-APK**. Descomprime el artefacto para obtener `Tribuna.apk`. Los artefactos se conservan 90 días.
-4. Instala la APK descargada sobre la anterior. Android puede pedir permiso para instalar aplicaciones de esa fuente.
+1. Incorpora el flujo a `main` y configura el secreto de firma.
+2. Edita el proyecto y comprímelo con `gradlew`, `settings.gradle`, `app/` y `gradle/` en la raíz. Conserva el identificador `com.kicomods.tribuna`, la opción Gradle `tribunaVersionCode` y el código de actualización. No incluyas cachés ni claves.
+3. Reemplaza `Tribuna-android.zip` en `main`. Actions asigna una versión mayor, verifica la firma y publica `Tribuna.apk` en **Releases**. También puedes descargar el artefacto desde **Actions**.
+4. Instala una vez el APK que incluye el aviso sobre la versión anterior. A partir de ahí, al abrir Tribuna o volver a ella, la app comprueba si hay una versión más reciente. Si la detecta, bloquea el catálogo hasta que la instales. El botón abre la descarga en el navegador y Android pide confirmar la instalación.
 
-El flujo genera un número de versión creciente a partir del número de ejecución y comprueba el identificador y la clave antes de guardar el APK. Mantén el mismo flujo para conservar esa secuencia. Si se borra o recrea el flujo, asegúrate de que el siguiente número de versión sea mayor que el de la última APK instalada. La instalación de la APK y la comprobación de nuevas versiones son manuales; este flujo no añade un aviso dentro de la aplicación.
+La primera comprobación necesita conexión. Una actualización ya detectada sigue siendo obligatoria aunque se pierda la conexión. Conserva el APK de la publicación detectada o publica uno más nuevo. Mantén la publicación de Tribuna como **Latest** en este repositorio público, el mismo flujo y la misma clave de firma para conservar la secuencia y la compatibilidad.
+
+<!-- /coderabbit-ai-generated:v1 -->
